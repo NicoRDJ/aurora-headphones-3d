@@ -1,8 +1,122 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aurora One - Wireless headphones</title><meta name="description" content="Concept 3D product landing page for a fictional headphone brand."><link rel="stylesheet" href="style.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script><link rel="stylesheet" href="motion.css"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20y%3D%27.9em%27%20font-size%3D%2790%27%3E%F0%9F%8E%A7%3C/text%3E%3C/svg%3E"></head>
-<body><canvas id="stage"></canvas>
-<header><b>AURORA</b><nav><a href="#sound">Sound</a><a href="#comfort">Comfort</a><a href="#buy">Buy</a></nav><a class="btn" href="#buy">Pre-order</a></header>
-<section class="hero"><small>Aurora One</small><h1>Silence,<br>engineered.</h1><p>Adaptive noise cancelling, 40 hours of battery and a shape you can spin, right here.</p><div class="swatches" role="group" aria-label="Colour"><button data-c="#1d2330" data-n="Midnight" class="on"></button><button data-c="#e8e1d5" data-n="Sand"></button><button data-c="#c2452d" data-n="Ember"></button><button data-c="#2f5d50" data-n="Forest"></button></div><span id="cname">Midnight</span></section>
-<section id="sound"><h2>Hear the room disappear</h2><p>Six microphones read your surroundings and cancel them before they reach you.</p></section>
-<section id="comfort"><h2>Built for the long haul</h2><p>Memory foam cushions and a balanced steel band that you forget you are wearing.</p></section>
-<section id="buy"><h2>Aurora One · \$249</h2><p>Free shipping. 30 day returns.</p><button class="btn" id="add">Add to bag</button><footer>Concept demo. Aurora is a fictional brand.</footer></section>
-<script type="module" src="app.js"></script><script src="motion.js" data-brand="Aurora" data-split="h1,h2" data-reveal="section p, section small, .swatches, #add" data-magnetic=".btn" data-glow data-progress></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aurora One · Wireless noise-cancelling headphones</title>
+<meta name="description" content="Concept product page for a fictional pair of headphones, with 3D renders, a live noise-cancelling demo and a demo checkout.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2334446e'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23eceef1'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="mark" href="#top">AURORA</a>
+  <nav aria-label="Sections"><a href="#inside">Inside</a><a href="#silence">Silence</a><a href="#around">360°</a><a href="#buy">Buy</a></nav>
+  <button class="bag" id="open-bag" aria-haspopup="dialog">Bag <span id="bag-count">0</span></button>
+</header>
+
+<main id="top">
+<section class="hero">
+  <p class="word" aria-hidden="true">AURORA</p>
+  <div class="stage" id="hero-stage"><img id="hero-img" src="assets/renders/hero-midnight.webp" width="1600" height="1600" alt="Aurora One headphones in Midnight" fetchpriority="high"></div>
+  <div class="hero-copy">
+    <h1>Quiet,<br>on demand.</h1>
+    <p>Aurora One takes the drone out of planes, buses and open offices, then plays for 40 hours.</p>
+    <div class="row"><a class="btn solid" href="#buy">Buy · $249</a><a class="btn" href="#silence">Hear the difference</a></div>
+  </div>
+  <fieldset class="swatches" data-swatches><legend>Finish: <b data-finish-name>Midnight</b></legend></fieldset>
+</section>
+
+<section class="inside" id="inside">
+  <div class="pin">
+    <header class="inside-head"><h2>Every layer,<br>on purpose.</h2><p>Scroll to take it apart.</p></header>
+    <canvas id="explode" role="img" aria-label="Exploded view of the headphones"></canvas>
+    <ol class="layers" id="layers">
+      <li><h3>Aluminium shell</h3><p>Bead-blasted and anodised, with a polished seam around the cap.</p></li>
+      <li><h3>40 mm driver</h3><p>Copper voice coil and a stiff dome for tight, clean bass.</p></li>
+      <li><h3>Memory-foam cushions</h3><p>Soft leather that seals out noise before the electronics start.</p></li>
+      <li><h3>Spring-steel band</h3><p>A stitched crown spreads 285 g so you stop noticing them.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="silence" id="silence">
+  <div class="lead reveal"><h2>Hear it stop.</h2><p>Put on any headphones, pick a place and switch modes. The sound is generated live in your browser.</p></div>
+  <div class="lab reveal">
+    <div class="controls">
+      <div class="seg" role="radiogroup" aria-label="Place" id="scene"><button role="radio" aria-checked="true" data-v="cabin">Plane cabin</button><button role="radio" aria-checked="false" data-v="train">Train</button><button role="radio" aria-checked="false" data-v="cafe">Café</button></div>
+      <div class="seg" role="radiogroup" aria-label="Listening mode" id="mode"><button role="radio" aria-checked="true" data-v="off">Off</button><button role="radio" aria-checked="false" data-v="anc">Noise cancelling</button><button role="radio" aria-checked="false" data-v="pass">Transparency</button></div>
+    </div>
+    <div class="scope"><canvas id="spectrum" aria-hidden="true"></canvas>
+      <button class="play" id="play"><span aria-hidden="true"></span>Start sound</button>
+      <dl class="legend"><div><dt class="room"></dt><dd>The room</dd></div><div><dt class="ear"></dt><dd>What reaches you</dd></div></dl>
+      <p class="db" aria-live="polite"><output id="db">0</output> dB quieter</p>
+    </div>
+    <p class="fine">A simulation for this concept page, not a measurement of a real product.</p>
+  </div>
+</section>
+
+<section class="details" aria-label="Close-ups">
+  <figure class="wide reveal"><img loading="lazy" src="assets/renders/detail-cap.webp" width="1600" height="1200" alt="Close-up of the engraved aluminium cap"><figcaption><b>The cap.</b> One piece of aluminium, engraved rather than printed.</figcaption></figure>
+  <figure class="reveal"><img loading="lazy" src="assets/renders/detail-cushion.webp" width="1600" height="1200" alt="Close-up of the leather ear cushion"><figcaption><b>The cushion.</b> Twist it off and replace it in seconds.</figcaption></figure>
+  <figure class="reveal"><img loading="lazy" src="assets/renders/detail-band.webp" width="1600" height="1200" alt="Close-up of the stitched headband"><figcaption><b>The crown.</b> Stitched leather over dense foam.</figcaption></figure>
+</section>
+
+<section class="around" id="around">
+  <div class="lead reveal"><h2>Turn it around.</h2><p>Drag, swipe or use the arrow keys.</p></div>
+  <div class="turntable" id="turn" tabindex="0" role="slider" aria-label="Rotate the headphones" aria-valuemin="0" aria-valuemax="350" aria-valuenow="0"><canvas id="spin"></canvas></div>
+  <input type="range" id="angle" min="0" max="35" value="0" aria-label="Rotation">
+</section>
+
+<section class="buy" id="buy">
+  <div class="shot"><img id="buy-img" loading="lazy" src="assets/renders/hero-midnight.webp" width="1600" height="1600" alt="Aurora One in the selected finish"></div>
+  <form class="config" id="config">
+    <h2>Aurora One</h2>
+    <p class="price">$249 <small>free shipping · 30-day returns</small></p>
+    <fieldset class="swatches" data-swatches><legend>Finish: <b data-finish-name>Midnight</b></legend></fieldset>
+    <label class="check"><input type="checkbox" id="care"> <span><b>Two-year care plan</b> Drops, spills and worn cushions.</span> <em>$29</em></label>
+    <button class="btn solid wide" type="submit">Add to bag</button>
+    <ul class="box"><li>Hard travel case</li><li>USB-C cable</li><li>3.5 mm audio cable</li></ul>
+  </form>
+</section>
+
+<section class="specs">
+  <h2>Specifications</h2>
+  <dl>
+    <div><dt>Driver</dt><dd>40 mm dynamic</dd></div><div><dt>Frequency response</dt><dd>10 Hz – 40 kHz</dd></div>
+    <div><dt>Battery</dt><dd>40 h with noise cancelling</dd></div><div><dt>Quick charge</dt><dd>10 min gives 5 h</dd></div>
+    <div><dt>Microphones</dt><dd>6, beamforming</dd></div><div><dt>Wireless</dt><dd>Bluetooth 5.3, two devices</dd></div>
+    <div><dt>Weight</dt><dd>285 g</dd></div><div><dt>In the ears</dt><dd>Wear detection, auto-pause</dd></div>
+  </dl>
+  <div class="faq">
+    <details><summary>Can I use them wired?</summary><p>Yes. The 3.5 mm cable works with the battery flat.</p></details>
+    <details><summary>Are the cushions replaceable?</summary><p>They twist off. A new pair costs $29.</p></details>
+    <details><summary>Does noise cancelling work without music?</summary><p>Yes, switch it on and enjoy the quiet.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><p class="mark">AURORA</p><p>Concept project by Nicolás Rodríguez. The brand, product and prices are fictional and nothing is for sale. 3D model and renders made in Blender.</p></footer>
+
+<dialog class="drawer" id="bag" aria-labelledby="bag-title">
+  <header><h2 id="bag-title">Your bag</h2><button class="x" data-close aria-label="Close">✕</button></header>
+  <ul id="bag-items"></ul>
+  <p class="empty" id="bag-empty">Your bag is empty. Pick a finish and add it.</p>
+  <footer id="bag-foot"><p><span>Total</span><b id="total">$0</b></p><button class="btn solid wide" id="checkout">Checkout</button></footer>
+</dialog>
+
+<dialog class="modal" id="pay" aria-labelledby="pay-title">
+  <header><h2 id="pay-title">Checkout</h2><button class="x" data-close aria-label="Close">✕</button></header>
+  <ol class="steps"><li aria-current="step">Shipping</li><li>Payment</li><li>Done</li></ol>
+  <form data-step="0"><label>Full name<input name="name" required autocomplete="off" placeholder="Alex Rivera"></label><label>Email<input name="email" type="email" required autocomplete="off" placeholder="alex@example.com"></label><label>City<input name="city" required autocomplete="off" placeholder="Medellín"></label><p class="fine">Demo checkout: nothing you type leaves this page.</p><button class="btn solid wide">Continue to payment</button></form>
+  <form data-step="1" hidden><label class="check"><input type="radio" checked name="pay"> <span><b>Demo payment</b> No card needed and nothing is charged.</span></label><p class="sum"><span>Total</span><b id="pay-total"></b></p><button class="btn solid wide">Place demo order</button></form>
+  <div data-step="2" hidden class="done"><p class="tick" aria-hidden="true">✓</p><h3 id="thanks"></h3><p id="order"></p><button class="btn wide" data-close>Keep browsing</button></div>
+</dialog>
+
+<p class="toast" id="toast" role="status"></p>
+<script type="module" src="app.js"></script>
+</body>
+</html>
